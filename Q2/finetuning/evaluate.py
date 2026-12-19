@@ -1,44 +1,46 @@
 import json
 import torch
 from pathlib import Path
-from toy import AutoTokenizer, PeftModel, base, source, dataset, encode, logp, device, save, beta
+from train import AutoTokenizer, PeftModel, base, source, dataset, encode, logp, device, save, beta
 
-root = Path("runs/toy")
-out = Path("results/toy")
+root = Path("runs/full")
+out = Path("results/full")
 
 
 @torch.no_grad()
 def evaluate():
     tok = AutoTokenizer.from_pretrained(source)
-    seqs = [encode(tok,r["messages"][:-1],r["messages"][-1:]) for m,r in dataset("sft","validation")]
-    pairs = [(m["id"],encode(tok,r["prompt"],r["chosen"]),encode(tok,r["prompt"],r["rejected"])) for m,r in dataset("preference","validation")]
     samples = {}
     for m,r in dataset("sft","test"):
         samples.setdefault(m["task"],dict(id=m["id"],prompt=r["messages"][:-1]))
-    stats = {}
+    stats = {"validation":{},"test":{}}
+    reference = {}
     for stage in ["base","sft","dpo"]:
         model = base()
         if stage!="base":
             model = PeftModel.from_pretrained(model,root/stage)
         model.eval()
-        total = sum(-logp(model,s).item() for s in seqs)
-        margins = {}
-        correct = 0
-        for sid,a,b in pairs:
-            x,y = logp(model,a).item(),logp(model,b).item()
-            margins[sid] = x-y
-            correct += int(x/a[1]>y/b[1])
-        stats[stage] = dict(validation_ce=total/sum(n for _,n in seqs),samples=len(seqs),pairs=len(pairs),
-                            preferred=correct,preference_accuracy=correct/len(pairs))
-        if stage=="sft":
-            reference = margins
-        if stage=="dpo":
-            diffs = torch.tensor([beta*(v-reference[k]) for k,v in margins.items()])
-            stats[stage].update(dpo_loss=-torch.nn.functional.logsigmoid(diffs).mean().item(),
-                                improved_relative_margins=int((diffs>0).sum()))
-        save(out/"metrics.json",stats)
-        save(out/(stage+"_margins.json"),margins)
-        print(stage,stats[stage],flush=True)
+        for split in stats:
+            seqs = [encode(tok,r["messages"][:-1],r["messages"][-1:]) for m,r in dataset("sft",split)]
+            pairs = [(m["id"],encode(tok,r["prompt"],r["chosen"]),encode(tok,r["prompt"],r["rejected"])) for m,r in dataset("preference",split)]
+            total = sum(-logp(model,s).item() for s in seqs)
+            margins = {}
+            correct = 0
+            for sid,a,b in pairs:
+                x,y = logp(model,a).item(),logp(model,b).item()
+                margins[sid] = x-y
+                correct += int(x/a[1]>y/b[1])
+            stats[split][stage] = dict(ce=total/sum(n for _,n in seqs),samples=len(seqs),pairs=len(pairs),
+                                preferred=correct,preference_accuracy=correct/len(pairs))
+            if stage=="sft":
+                reference[split] = margins
+            if stage=="dpo":
+                diffs = torch.tensor([beta*(v-reference[split][k]) for k,v in margins.items()])
+                stats[split][stage].update(dpo_loss=-torch.nn.functional.logsigmoid(diffs).mean().item(),
+                                    improved_relative_margins=int((diffs>0).sum()))
+            save(out/"metrics.json",stats)
+            save(out/(split+"_"+stage+"_margins.json"),margins)
+            print(split,stage,stats[split][stage],flush=True)
         for item in samples.values():
             prompt = tok.apply_chat_template(item["prompt"],tokenize=False,add_generation_prompt=True)
             ids = tok(prompt,return_tensors="pt",add_special_tokens=False).to(device)

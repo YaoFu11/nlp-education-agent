@@ -32,20 +32,6 @@ def dataset(kind, split):
     return [(m,r) for m,r in zip(read(Path("dataset/metadata")),read(Path("dataset")),strict=True)]
 
 
-def sample(kind,n,avoid):
-    rng = random.Random(42)
-    pool = [(m,r) for m,r in dataset(kind,"train") if m["id"] not in avoid]
-    for _ in range(10000):
-        batch = rng.sample(pool,n)
-        tasks = Counter(m["task"] for m,r in batch)
-        if n>=7 and (len(tasks)!=7 or min(tasks.values())<n//15 or sum(m["multi"] for m,r in batch)!=round(.4*n)):
-            continue
-        if kind=="preference" and n>=7 and abs(sum((m["chosen_tokens"]>m["rejected_tokens"])-(m["chosen_tokens"]<m["rejected_tokens"]) for m,r in batch))>2:
-            continue
-        return batch
-    raise RuntimeError("Sampling constraints unmet")
-
-
 def base():
     return AutoModelForCausalLM.from_pretrained(source,dtype=dtype).to(device)
 
@@ -74,15 +60,16 @@ def train(root,stage,steps,accum,lr):
     torch.manual_seed(42)
     tok = AutoTokenizer.from_pretrained(source)
     dpo = stage=="dpo"
-    pairs = sample("preference",steps*accum if dpo else (3 if steps==3 else 40),set())
-    batch = pairs if dpo else sample("sft",steps*accum,{m["id"] for m,r in pairs})
+    batch = dataset("preference" if dpo else "sft","train")
+    random.Random(42).shuffle(batch)
+    assert len(batch)==steps*accum==len({m["id"] for m,r in batch})
     keys = [m["id"] for m,r in batch]
     output = root/(stage+".json")
     report = dict(stage=stage,device=device,dtype=str(dtype),seed=42,lr=lr,accum=accum,steps=steps,ids=keys,
                   tasks=dict(Counter(m["task"] for m,r in batch)),multi=sum(m["multi"] for m,r in batch),history=[])
     if dpo:
         prev = json.loads((root/"sft.json").read_text())
-        assert not set(keys).intersection(prev["ids"])
+        assert set(keys)<=set(prev["ids"]) and len(prev["history"])==250
         model = PeftModel.from_pretrained(base(),root/"sft",is_trainable=True)
         model.eval()
         data = [(encode(tok,r["prompt"],r["chosen"]),encode(tok,r["prompt"],r["rejected"])) for m,r in batch]
@@ -98,6 +85,15 @@ def train(root,stage,steps,accum,lr):
         model = get_peft_model(base(),cfg)
         model.train()
         data = [encode(tok,r["messages"][:-1],r["messages"][-1:]) for m,r in batch]
+    model.peft_config["default"].base_model_name_or_path = model_name
+    if dpo:
+        valid = [(encode(tok,r["prompt"],r["chosen"]),encode(tok,r["prompt"],r["rejected"])) for m,r in dataset("preference","validation")]
+        with torch.no_grad():
+            fixed = torch.stack([logp(model,a)-logp(model,b) for a,b in valid])
+    else:
+        valid = [encode(tok,r["messages"][:-1],r["messages"][-1:]) for m,r in dataset("sft","validation")]
+    report["validation"] = []
+    best = math.inf
     params = [p for p in model.parameters() if p.requires_grad]
     report["trainable"] = sum(p.numel() for p in params)
     before = snap(model)
@@ -122,24 +118,39 @@ def train(root,stage,steps,accum,lr):
         opt.step()
         record = dict(step=step+1,loss=sum(values)/accum,grad=grad.item(),seconds=time.monotonic()-start)
         report["history"].append(record)
+        if (step+1)%125==0:
+            model.eval()
+            with torch.no_grad():
+                if dpo:
+                    gaps = torch.stack([logp(model,a)-logp(model,b) for a,b in valid])
+                    score = -F.logsigmoid(beta*(gaps-fixed)).mean().item()
+                else:
+                    score = sum(-logp(model,v).item() for v in valid)/sum(v[1] for v in valid)
+            report["validation"].append(dict(step=step+1,loss=score))
+            assert math.isfinite(score)
+            if score<best:
+                best = score
+                report["best_step"] = step+1
+                model.save_pretrained(root/stage,save_embedding_layers=False)
+            if not dpo:
+                model.train()
         save(output,report)
         print(stage,record,flush=True)
     delta = sum((p-before[k]).square().sum().item() for k,p in snap(model).items())**.5
     assert delta>0 and math.isfinite(delta)
     report.update(delta=delta,seconds=time.monotonic()-start)
     model.peft_config["default"].base_model_name_or_path = model_name
-    model.save_pretrained(root/stage,save_embedding_layers=False)
+    model.save_pretrained(root/(stage+"_last"),save_embedding_layers=False)
     save(output,report)
 
 
 if __name__=="__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--smoke",action="store_true")
     parser.add_argument("--stage",choices=["sft","dpo","both"],default="both")
     args = parser.parse_args()
-    root = Path("runs/toy-smoke" if args.smoke else "runs/toy")
-    for name,n,acc,lr in [("sft",30,4,1e-4),("dpo",20,2,1e-5)]:
+    root = Path("runs/full")
+    for name,n,acc,lr in [("sft",250,4,1e-4),("dpo",250,2,1e-5)]:
         if args.stage in (name,"both"):
-            train(root,name,3 if args.smoke else n,1 if args.smoke else acc,lr)
+            train(root,name,n,acc,lr)
             if device=="mps":
                 torch.mps.empty_cache()
