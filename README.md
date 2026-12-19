@@ -5,7 +5,7 @@ A Chinese-language NLP tutor for university students.
 | Part | Contents | Status |
 | --- | --- | --- |
 | [Q1](Q1/) | Data synthesis, preference construction and verification | Implemented |
-| Q2 | Supervised fine-tuning and preference training | Planned |
+| [Q2](Q2/) | Supervised fine-tuning and preference training | Implemented |
 | Q3 | Personalized agent and memory | Planned |
 
 ## Q1
