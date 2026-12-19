@@ -20,4 +20,4 @@ python3 -m edu_synth demo --scenes 80 --run-dir runs/demo
 
 The demo is offline and uses fixtures. Live generation requires a separate API key and incurs charges. Credentials, runtime logs, training data and checkpoints are excluded.
 
-See the [generation procedure](Q1/docs/formal-release.md) and [prompt catalog](Q1/docs/prompt-catalog.md).
+See the [prompt catalog](Q1/docs/prompt-catalog.md).

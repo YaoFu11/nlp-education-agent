@@ -4,7 +4,7 @@
 
 ## 正式数据
 
-查看[训练数据与格式](docs/dataset.md)及[正式合成和验收记录](docs/formal-release.md)。正式筛选依赖见 requirements-release.txt。下方离线演示独立运行。
+查看[训练数据与格式](docs/dataset.md)。正式筛选依赖见 requirements-release.txt。下方离线演示独立运行。
 
 ## 先验证流程
 
