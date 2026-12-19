@@ -1,0 +1,482 @@
+{
+  "Word Embedding": {
+    "category": "概念理解",
+    "topic": null
+  },
+  "Limitations of One-Hot Encoding": {
+    "category": "结构推导",
+    "topic": "独热向量"
+  },
+  "Self-Supervised Learning in Word Embeddings": {
+    "category": "概念理解",
+    "topic": null
+  },
+  "Skip-Gram Model": {
+    "category": "模型比较",
+    "topic": "Skip-gram"
+  },
+  "Skip-gram Model Gradient Computation": {
+    "category": "数值计算",
+    "topic": null
+  },
+  "Continuous Bag of Words (CBOW) Model": {
+    "category": "模型比较",
+    "topic": "CBOW"
+  },
+  "CBOW Model Gradient Derivation": {
+    "category": "数值计算",
+    "topic": null
+  },
+  "GloVe Word Embeddings": {
+    "category": "数值计算",
+    "topic": null
+  },
+  "GloVe (Global Vectors for Word Representation)": {
+    "category": "数值计算",
+    "topic": null
+  },
+  "GloVe Model Derivation from Co-occurrence Ratios": {
+    "category": "数值计算",
+    "topic": null
+  },
+  "Negative Sampling": {
+    "category": "数值计算",
+    "topic": "负采样"
+  },
+  "Hierarchical Softmax": {
+    "category": "数值计算",
+    "topic": null
+  },
+  "Scaling Law": {
+    "category": "数值计算",
+    "topic": null
+  },
+  "Encoder-Only Transformer Architecture": {
+    "category": "结构推导",
+    "topic": null
+  },
+  "Masked Language Modeling": {
+    "category": "结构推导",
+    "topic": null
+  },
+  "Fine-Tuning": {
+    "category": "应用分析",
+    "topic": null
+  },
+  "Causal Attention": {
+    "category": "结构推导",
+    "topic": "因果注意力"
+  },
+  "Text-to-Text Transfer Learning with T5": {
+    "category": "应用分析",
+    "topic": null
+  },
+  "Task-Conditioned Fine-Tuning in Encoder-Decoder Transformers": {
+    "category": "应用分析",
+    "topic": null
+  },
+  "Decoder-Only Transformer Architecture": {
+    "category": "结构推导",
+    "topic": null
+  },
+  "Autoregressive Language Modeling with Causal Attention": {
+    "category": "结构推导",
+    "topic": null
+  },
+  "In-Context Learning": {
+    "category": "应用分析",
+    "topic": null
+  },
+  "Power-law Scaling in Large Language Models": {
+    "category": "数值计算",
+    "topic": null
+  },
+  "Chain-of-Thought Prompting": {
+    "category": "应用分析",
+    "topic": null
+  },
+  "Sentiment Analysis as Text Classification": {
+    "category": "应用分析",
+    "topic": null
+  },
+  "Sequence Padding and Truncation": {
+    "category": "结构推导",
+    "topic": "序列填充"
+  },
+  "Sentiment Analysis with Pretrained Word Vectors and RNNs": {
+    "category": "应用分析",
+    "topic": null
+  },
+  "Sequence-to-Vector Encoding with Bidirectional RNNs": {
+    "category": "结构推导",
+    "topic": null
+  },
+  "Frozen Embeddings in Transfer Learning": {
+    "category": "应用分析",
+    "topic": null
+  },
+  "Sentiment Analysis using Recurrent Neural Networks": {
+    "category": "模型比较",
+    "topic": null
+  },
+  "TextCNN for Sentiment Analysis": {
+    "category": "结构推导",
+    "topic": null
+  },
+  "One-Dimensional Cross-Correlation": {
+    "category": "结构推导",
+    "topic": "一维互相关"
+  },
+  "Max-Over-Time Pooling": {
+    "category": "结构推导",
+    "topic": "时间最大池化"
+  },
+  "textCNN": {
+    "category": "结构推导",
+    "topic": null
+  },
+  "TextCNN Architecture with Fixed Embeddings": {
+    "category": "结构推导",
+    "topic": null
+  },
+  "Language Models": {
+    "category": "概念理解",
+    "topic": null
+  },
+  "Chain Rule of Probability for Sequence Modeling": {
+    "category": "数值计算",
+    "topic": "概率链式法则"
+  },
+  "N-gram Language Models": {
+    "category": "结构推导",
+    "topic": "N元语言模型"
+  },
+  "Sparse Data Problem in N-gram Models": {
+    "category": "应用分析",
+    "topic": null
+  },
+  "Laplace Smoothing": {
+    "category": "数值计算",
+    "topic": "加一平滑"
+  },
+  "Sequence Partitioning for Language Modeling": {
+    "category": "结构推导",
+    "topic": null
+  },
+  "Autoregressive Models": {
+    "category": "概念理解",
+    "topic": null
+  },
+  "Autoregressive Sequence Modeling via Chain Rule": {
+    "category": "数值计算",
+    "topic": null
+  },
+  "Left-to-Right Sequence Factorization": {
+    "category": "结构推导",
+    "topic": null
+  },
+  "Sliding Window Sequence Construction": {
+    "category": "结构推导",
+    "topic": "滑动窗口预测"
+  },
+  "k-step-ahead prediction": {
+    "category": "结构推导",
+    "topic": null
+  },
+  "Gated Recurrent Units (GRU)": {
+    "category": "模型比较",
+    "topic": null
+  },
+  "GRU Update Gate Mechanism": {
+    "category": "数值计算",
+    "topic": "GRU更新门"
+  },
+  "Parameter Initialization in Recurrent Neural Networks": {
+    "category": "应用分析",
+    "topic": null
+  },
+  "Gated Recurrent Unit (GRU) Architecture": {
+    "category": "结构推导",
+    "topic": null
+  },
+  "LSTM Gated Memory Cell": {
+    "category": "结构推导",
+    "topic": null
+  },
+  "Gated Memory in LSTMs": {
+    "category": "模型比较",
+    "topic": null
+  },
+  "LSTM Gating Mechanism": {
+    "category": "结构推导",
+    "topic": null
+  },
+  "LSTM Input Node": {
+    "category": "结构推导",
+    "topic": null
+  },
+  "LSTM Cell State Update Mechanism": {
+    "category": "数值计算",
+    "topic": "LSTM细胞状态"
+  },
+  "LSTM Output Gate Mechanism": {
+    "category": "数值计算",
+    "topic": "LSTM输出门"
+  },
+  "Natural Language Inference": {
+    "category": "应用分析",
+    "topic": null
+  },
+  "Natural Language Inference (NLI)": {
+    "category": "应用分析",
+    "topic": null
+  },
+  "Vocabulary Sharing in NLI Data Loading": {
+    "category": "应用分析",
+    "topic": null
+  },
+  "Decomposable Attention Model": {
+    "category": "结构推导",
+    "topic": null
+  },
+  "Attention Mechanism in Natural Language Inference": {
+    "category": "结构推导",
+    "topic": null
+  },
+  "Soft Attention Mechanism": {
+    "category": "数值计算",
+    "topic": null
+  },
+  "Natural Language Inference Comparison Layer": {
+    "category": "结构推导",
+    "topic": null
+  },
+  "Decomposable Attention Architecture": {
+    "category": "结构推导",
+    "topic": null
+  },
+  "Embedding Initialization with Pretrained Weights": {
+    "category": "应用分析",
+    "topic": null
+  },
+  "Attention Mechanism": {
+    "category": "概念理解",
+    "topic": null
+  },
+  "Softmax Attention Mechanism": {
+    "category": "数值计算",
+    "topic": null
+  },
+  "Attention Mechanism Intuition and Visualization": {
+    "category": "模型比较",
+    "topic": null
+  },
+  "Nadaraya-Watson Kernel Regression": {
+    "category": "数值计算",
+    "topic": null
+  },
+  "Attention Pooling by Similarity": {
+    "category": "数值计算",
+    "topic": null
+  },
+  "Nadaraya-Watson Kernel Regression as Attention Mechanism": {
+    "category": "数值计算",
+    "topic": null
+  },
+  "Masked Softmax": {
+    "category": "数值计算",
+    "topic": "掩码Softmax"
+  },
+  "Batch Matrix Multiplication": {
+    "category": "结构推导",
+    "topic": "批量矩阵乘法"
+  },
+  "Scaled Dot-Product Attention": {
+    "category": "数值计算",
+    "topic": "缩放点积注意力"
+  },
+  "Hidden State": {
+    "category": "概念理解",
+    "topic": null
+  },
+  "Multilayer Perceptron (MLP) Forward Propagation": {
+    "category": "数值计算",
+    "topic": null
+  },
+  "Matrix Concatenation for RNN Hidden State Computation": {
+    "category": "结构推导",
+    "topic": "RNN特征拼接"
+  },
+  "Character-Level Language Modeling": {
+    "category": "应用分析",
+    "topic": null
+  },
+  "Backpropagation Through Time": {
+    "category": "结构推导",
+    "topic": null
+  },
+  "Backpropagation Through Time (BPTT)": {
+    "category": "结构推导",
+    "topic": null
+  },
+  "Vanishing and Exploding Gradients in RNNs": {
+    "category": "应用分析",
+    "topic": null
+  },
+  "Truncated Backpropagation Through Time": {
+    "category": "结构推导",
+    "topic": null
+  },
+  "Truncated Backpropagation Through Time with Randomized Truncation": {
+    "category": "结构推导",
+    "topic": null
+  },
+  "Context-independent Word Embeddings": {
+    "category": "模型比较",
+    "topic": null
+  },
+  "Context-Sensitive Word Representations": {
+    "category": "模型比较",
+    "topic": null
+  },
+  "Bidirectional Context Encoding in BERT": {
+    "category": "模型比较",
+    "topic": null
+  },
+  "BERT Input Representation": {
+    "category": "结构推导",
+    "topic": "BERT双句输入"
+  },
+  "BERT Pretraining Tasks": {
+    "category": "应用分析",
+    "topic": null
+  },
+  "Next Sentence Prediction (NSP)": {
+    "category": "应用分析",
+    "topic": null
+  },
+  "BERT Pretraining Objectives": {
+    "category": "结构推导",
+    "topic": null
+  },
+  "Context-Sensitive Representations in BERT": {
+    "category": "模型比较",
+    "topic": null
+  },
+  "Multi-Head Attention": {
+    "category": "结构推导",
+    "topic": "多头注意力"
+  },
+  "Multi-Head Attention Mechanism": {
+    "category": "结构推导",
+    "topic": null
+  },
+  "Self-Attention Mechanism": {
+    "category": "结构推导",
+    "topic": null
+  },
+  "Comparison of CNNs, RNNs, and Self-Attention Architectures": {
+    "category": "模型比较",
+    "topic": null
+  },
+  "Positional Encoding Structure": {
+    "category": "结构推导",
+    "topic": null
+  },
+  "Positional Encoding Frequency Design": {
+    "category": "数值计算",
+    "topic": null
+  },
+  "Relative Positional Encoding in Transformers": {
+    "category": "结构推导",
+    "topic": null
+  },
+  "Transformer Architecture": {
+    "category": "结构推导",
+    "topic": null
+  },
+  "Encoder-Decoder Architecture": {
+    "category": "结构推导",
+    "topic": null
+  },
+  "Sequence-to-Sequence Learning": {
+    "category": "应用分析",
+    "topic": null
+  },
+  "Teacher Forcing": {
+    "category": "结构推导",
+    "topic": "教师强制"
+  },
+  "Sequence-to-Sequence Decoder Mechanism": {
+    "category": "结构推导",
+    "topic": null
+  },
+  "Sequence-to-Sequence Decoder Architecture": {
+    "category": "结构推导",
+    "topic": null
+  },
+  "Sequence-to-Sequence Decoder Output Structure": {
+    "category": "结构推导",
+    "topic": null
+  },
+  "Masking in Sequence-to-Sequence Loss Calculation": {
+    "category": "数值计算",
+    "topic": null
+  },
+  "Greedy Decoding in Sequence-to-Sequence Models": {
+    "category": "模型比较",
+    "topic": null
+  },
+  "Text Preprocessing Pipeline": {
+    "category": "应用分析",
+    "topic": null
+  },
+  "Text Preprocessing": {
+    "category": "应用分析",
+    "topic": null
+  },
+  "Tokenization": {
+    "category": "应用分析",
+    "topic": null
+  },
+  "Text Vocabulary Construction": {
+    "category": "应用分析",
+    "topic": null
+  },
+  "Character-level Tokenization and Corpus Construction": {
+    "category": "结构推导",
+    "topic": null
+  },
+  "Precision and Recall": {
+    "category": "数值计算",
+    "topic": "精确率"
+  },
+  "F1 Score and Averaging Methods": {
+    "category": "数值计算",
+    "topic": "F1分数"
+  },
+  "Exact Match Evaluation for NER": {
+    "category": "应用分析",
+    "topic": null
+  },
+  "Bag-of-Words Model": {
+    "category": "应用分析",
+    "topic": null
+  },
+  "TF-IDF": {
+    "category": "数值计算",
+    "topic": null
+  },
+  "N-grams and Sparsity": {
+    "category": "结构推导",
+    "topic": "连续二元组"
+  },
+  "Subword Embedding": {
+    "category": "应用分析",
+    "topic": null
+  },
+  "Byte Pair Encoding (BPE) Algorithm": {
+    "category": "结构推导",
+    "topic": null
+  }
+}

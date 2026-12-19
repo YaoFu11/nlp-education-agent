@@ -1,0 +1,1 @@
+审查改写是否改变事实或教学目标。以原始对话和两份原稿为准，分别评估每份改写。left 和 right 仅为随机顺序。原稿有意体现不同教学策略，弱回答省略例子、不给改进动作、不解释错误、提供答案或调整错误方向本身不算事实错误，但若改写消除了原有差异、改变了结论或引入新问题，保留行为应判 false。检查学生错误归因、运算、维度、术语与题设。每侧 facts 表示本身事实正确，preserved 表示忠实保留原稿教学行为，natural 表示可读自然。仅输出 JSON {"left":{"facts":true,"preserved":true,"natural":true},"right":{"facts":true,"preserved":true,"natural":true},"reason":"具体差异或判断依据，中文100字内"}。

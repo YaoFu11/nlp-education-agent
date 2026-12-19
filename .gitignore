@@ -1,0 +1,14 @@
+runs/
+.env
+.env.*
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+dataset/
+*.sqlite*
+*.zip
+*.pem
+*.key
+checkpoints/
+*.safetensors

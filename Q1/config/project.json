@@ -1,0 +1,77 @@
+{
+  "version": "13",
+  "seed": 37,
+  "language": "zh-CN",
+  "unit_minimum": 80,
+  "unit_maximum": 120,
+  "split_weights": {
+    "train": 0.8,
+    "validation": 0.1,
+    "test": 0.1
+  },
+  "multiturn_fraction": 0.4,
+  "preference_fraction": 0.6,
+  "pilot_split_weights": {
+    "train": 0.6,
+    "validation": 0.2,
+    "test": 0.2
+  },
+  "operator_weights": {
+    "answer_leakage": 0.24,
+    "difficulty_mismatch": 0.20,
+    "weak_diagnosis": 0.20,
+    "poor_scaffolding": 0.20,
+    "generic_feedback": 0.16
+  },
+  "task_weights": {
+    "explain": 0.2,
+    "quiz": 0.15,
+    "hint": 0.15,
+    "diagnose": 0.15,
+    "assess": 0.15,
+    "feedback": 0.1,
+    "adapt": 0.1
+  },
+  "difficulty_weights": {
+    "basic": 0.35,
+    "intermediate": 0.45,
+    "advanced": 0.2
+  },
+  "thresholds": {
+    "sft_score": 8,
+    "chosen_score": 8,
+    "rejected_min": 5,
+    "margin_min": 2,
+    "margin_max": 3,
+    "near_duplicate": 0.88,
+    "dual_review_min_margin": 0
+  },
+  "targets": {
+    "sft": {
+      "train": 1080,
+      "validation": 135,
+      "test": 135
+    },
+    "preference": {
+      "train": 540,
+      "validation": 67,
+      "test": 68
+    }
+  },
+  "limits": {
+    "annotation": 1200,
+    "scenario": 2600,
+    "answer": 1400,
+    "adapt_answer": 1450,
+    "judge": 700,
+    "pair": 450,
+    "pair_targeted": 900,
+    "diagnose_answer": 950,
+    "exercise_review": 550,
+    "scene_review": 550
+  },
+  "semantic_dedup": {
+    "local_model": null,
+    "threshold": 0.95
+  }
+}
